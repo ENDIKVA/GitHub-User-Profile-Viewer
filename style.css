@@ -135,3 +135,10 @@ opacity: 0.8;
 .search-box input:focus {
   border-color: #3b82f6;
 }
+.main-profile{
+    margin-top: 1rem;
+    height: 45vh;
+    width: 20vw;
+    border: 2px solid #1F242C;
+    border-radius:4px ;
+}

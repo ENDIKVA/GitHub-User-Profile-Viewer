@@ -1,4 +1,5 @@
 const searchbutton = document.getElementById('main-button');
+let profileContainer = document.getElementById('main-profile');
    async function getGithubData(username) {
   try {
     const [userResponse, reposResponse] = await Promise.all([
@@ -14,7 +15,15 @@ const searchbutton = document.getElementById('main-button');
     ]);
     console.log('Профиль:', userData); 
     console.log('Репозитории:', reposData); 
-} catch (error) {
+    profileContainer.innerHTML = `
+      <div class="profile-card">
+        <img src="${userData.avatar_url}" alt="${userData.login}" class="profile-avatar">
+        <h3 class="profile-name">${userData.name || userData.login}</h3>
+        <p class="profile-bio">${userData.bio || 'Нет биографии'}</p>
+        <p class="profile-followers">Подписчики: ${userData.followers}</p>
+      </div>
+    `;
+  } catch (error) {
     console.error('Ошибка при получении данных:', error.message);
   }
 }

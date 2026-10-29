@@ -34,11 +34,19 @@ profileContainer.innerHTML = cardHTML;
     console.error('Ошибка при получении данных:', error.message);
   }
 }
-searchbutton.addEventListener('click', () => {
- let username = document.getElementById('usernameinput').value;
+const usernameInput = document.getElementById('usernameinput');
+function searchUsername() {
+  const username = usernameInput.value.trim();
   if (username) {
     getGithubData(username);
   } else {
     console.error('Введите имя пользователя GitHub');
+  }
+}
+searchbutton.addEventListener('click', searchUsername);
+usernameInput.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    searchUsername();
   }
 });

@@ -17,7 +17,9 @@ let profileContainer = document.getElementById('main-profile');
     console.log('Репозитории:', reposData); 
     profileContainer.innerHTML = `
       <div class="profile-card">
+      <div class="profile-avatardiv">
         <img src="${userData.avatar_url}" alt="${userData.login}" class="profile-avatar">
+        </div>
         <h3 class="profile-name">${userData.name || userData.login}</h3>
         <p class="profile-bio">${userData.bio || 'Нет биографии'}</p>
         <p class="profile-followers">Подписчики: ${userData.followers}</p>

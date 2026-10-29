@@ -136,9 +136,41 @@ opacity: 0.8;
   border-color: #3b82f6;
 }
 .main-profile{
+    padding: 1rem;
     margin-top: 1rem;
-    height: 45vh;
+    height: 47vh;
     width: 20vw;
     border: 2px solid #1F242C;
     border-radius:4px ;
+}
+.profile-avatar{
+    width: auto;
+    height: 17vh;
+    border-radius: 50%;
+    border: 2px solid #1F242C;
+}
+.profile-avatardiv{
+     display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.profile-name{
+    color: white;
+    font-size: 1.5rem;
+    margin-left: 1rem;
+}
+.profile-username{
+    color: #888888;
+    font-size: 1rem;
+    margin-left: 1rem;
+}
+.profile-bio{
+    color: white;
+    font-size: 1rem;
+    margin-left: 1rem;
+}
+.profile-followers{
+    color: white;
+    font-size: 1rem;
+    margin-left: 1rem;
 }

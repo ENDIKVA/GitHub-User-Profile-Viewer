@@ -135,6 +135,12 @@ opacity: 0.8;
 .search-box input:focus {
   border-color: #3b82f6;
 }
+.main-content{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+}
 .maininfo{
     display: flex;
     flex-direction: column;
@@ -200,4 +206,17 @@ opacity: 0.8;
     box-sizing: border-box;
     border: 2px solid #1F242C;
     border-radius: 4px;
+}
+.profilesumm{
+  flex: 1;
+  border: 2px solid #1F242C;
+   height: 10vh;
+}
+.main-leftbox{
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 1rem;
 }

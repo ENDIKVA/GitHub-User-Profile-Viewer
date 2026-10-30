@@ -135,16 +135,23 @@ opacity: 0.8;
 .search-box input:focus {
   border-color: #3b82f6;
 }
+.maininfo{
+    display: flex;
+    flex-direction: column;
+    width: 20vw;
+}
 .main-profile{
     padding: 1rem;
     margin-top: 1rem;
     height: 47vh;
     width: 20vw;
+    box-sizing: border-box;
     border: 2px solid #1F242C;
     border-radius:4px ;
 }
 .profile-avatar{
     width: auto;
+    margin-top: 1rem;
     height: 18vh;
     border-radius: 50%;
     border: 2px solid #1F242C;
@@ -158,11 +165,15 @@ opacity: 0.8;
     color: white;
     font-size: 1.5rem;
     margin-left: 1rem;
+     margin-bottom: 0;
+    padding: 0;
 }
 .profile-username{
     color: #888888;
     font-size: 1rem;
     margin-left: 1rem;
+    margin: 0;
+    padding: 0;
 }
 .profile-bio{
     color: white;
@@ -173,4 +184,20 @@ opacity: 0.8;
     color: white;
     font-size: 1rem;
     margin-left: 1rem;
+}
+.main-box{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 1rem;
+    gap: 1rem;
+}
+.box{
+    flex: 1;
+    min-width: 0;
+    height: 12vh;
+    box-sizing: border-box;
+    border: 2px solid #1F242C;
+    border-radius: 4px;
 }

@@ -221,4 +221,28 @@ opacity: 0.8;
     width: 100%;
     justify-content: space-between;
     margin-top: 1rem;
+    
+}
+.main-side{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+.infotab{
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 1rem;
+ border-bottom: 2px solid #1F242C;
+}
+.info-button{
+    flex: 1;
+    min-width: 0;
+    color: white;
+    box-sizing: border-box;
+    border: none;
+    background: none;
+    
 }

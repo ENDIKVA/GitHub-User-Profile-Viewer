@@ -211,6 +211,8 @@ opacity: 0.8;
   flex: 1;
   border: 2px solid #1F242C;
    height: 10vh;
+  background: linear-gradient(135deg, #0d1f38 0%, #161b22 100%);
+  border-radius: 4px;
 }
 .main-leftbox{
     display: flex;

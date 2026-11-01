@@ -156,40 +156,99 @@ opacity: 0.8;
     border-radius:4px ;
 }
 .profile-avatar{
-    width: auto;
-    margin-top: 1rem;
-    height: 18vh;
+    width: 120px;
+    height: 120px;
+    margin-top: 0;
     border-radius: 50%;
     border: 2px solid #1F242C;
+    object-fit: cover;
 }
 .profile-avatardiv{
      display: flex;
     align-items: center;
     justify-content: center;
+    margin-bottom: 0.55rem;
 }
 .profile-name{
     color: white;
     font-size: 1.5rem;
-    margin-left: 1rem;
-     margin-bottom: 0;
+    margin: 0;
     padding: 0;
+     display: flex;
+    justify-content: center;
+    text-align: center;
 }
 .profile-username{
     color: #888888;
     font-size: 1rem;
-    margin-left: 1rem;
     margin: 0;
     padding: 0;
+    display: flex;
+    justify-content: center;
 }
 .profile-bio{
     color: white;
     font-size: 1rem;
-    margin-left: 1rem;
+    margin: 1rem 0;
+    line-height: 1.25;
+    text-align: center;
+    white-space: pre-line;
 }
 .profile-followers{
     color: white;
     font-size: 1rem;
     margin-left: 1rem;
+}
+.profile-card {
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+.profile-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-bottom: 0.85rem;
+}
+.profile-footer {
+    margin-top: auto;
+}
+.profile-card {
+    min-height: 0;
+}
+.profile-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #9DA7B3;
+    font-size: 0.88rem;
+    line-height: 1.25;
+    min-width: 0;
+}
+.profile-detail svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    fill: #9DA7B3;
+}
+.profile-detail a {
+    color: #58A6FF;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.profile-follow-stats {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #1F242C;
+    color: #9DA7B3;
+    font-size: 0.8rem;
+}
+.profile-follow-stats strong {
+    color: white;
+    font-size: 1rem;
 }
 .main-box{
     display: flex;
@@ -240,9 +299,10 @@ opacity: 0.8;
 .info-button{
     flex: 1;
     min-width: 0;
-    color: white;
+    color: #384151;
     box-sizing: border-box;
     border: none;
     background: none;
-    
+    margin-bottom: 0.5rem;
+    cursor: pointer;
 }

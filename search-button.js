@@ -1,5 +1,8 @@
-const searchbutton = document.getElementById('main-button');
-let profileContainer = document.getElementById('main-profile');
+const searchButton = document.getElementById('main-button');
+const searchForm = document.getElementById('search-form');
+const profileContainer = document.getElementById('main-profile');
+const usernameInput = document.getElementById('usernameinput');
+const searchStatus = document.getElementById('search-status');
    
 function escapeHTML(value) {
   const element = document.createElement('div');
@@ -22,14 +25,21 @@ function formatCompactNumber(value) {
   }).format(value || 0);
 }
 
-   async function getGithubData(username) {
+async function getGithubData(username) {
+  searchButton.disabled = true;
+  searchStatus.textContent = 'Загрузка профиля...';
+
   try {
     const [userResponse, reposResponse] = await Promise.all([
-      fetch(`https://api.github.com/users/${username}`),
-      fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=10`)
+      fetch(`https://api.github.com/users/${encodeURIComponent(username)}`),
+      fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=updated&per_page=10`)
     ]);
     if (!userResponse.ok) {
-      throw new Error('Пользователь не найден');
+      throw new Error(
+        userResponse.status === 404
+          ? 'Пользователь не найден'
+          : 'Не удалось загрузить профиль GitHub'
+      );
     }
     const [userData, reposData] = await Promise.all([
       userResponse.json(),
@@ -38,9 +48,9 @@ function formatCompactNumber(value) {
     console.log('Профиль:', userData); 
     console.log('Репозитории:', reposData); 
 const nameHTML = userData.name 
-  ? `<h3 class="profile-name">${escapeHTML(userData.name)}</h3>
+  ? `<h2 class="profile-name">${escapeHTML(userData.name)}</h2>
      <p class="profile-username">@${escapeHTML(userData.login)}</p>` 
-  : `<h3 class="profile-name">@${escapeHTML(userData.login)}</h3>`;
+  : `<h2 class="profile-name">@${escapeHTML(userData.login)}</h2>`;
 const website = userData.blog
   ? (userData.blog.startsWith('http') ? userData.blog : `https://${userData.blog}`)
   : '';
@@ -90,25 +100,35 @@ const cardHTML = `
     </div>
   </div>
 `;
-profileContainer.innerHTML = cardHTML;
+    profileContainer.innerHTML = cardHTML;
+    searchStatus.textContent = `Профиль ${userData.login} загружен`;
   } catch (error) {
     console.error('Ошибка при получении данных:', error.message);
+    profileContainer.innerHTML = '';
+    searchStatus.textContent = error.message;
+  } finally {
+    searchButton.disabled = false;
   }
 }
-const usernameInput = document.getElementById('usernameinput');
+
 function searchUsername() {
   const username = usernameInput.value.trim();
-  if (username) {
-    getGithubData(username);
-  } else {
-    
-    console.error('Введите имя пользователя GitHub');
+  if (!username) {
+    searchStatus.textContent = 'Введите имя пользователя GitHub';
+    usernameInput.focus();
+    return;
   }
+
+  if (!/^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(username)) {
+    searchStatus.textContent = 'Введите корректное имя пользователя GitHub';
+    usernameInput.focus();
+    return;
+  }
+
+  getGithubData(username);
 }
-searchbutton.addEventListener('click', searchUsername);
-usernameInput.addEventListener('keydown', (event) => {
-  if (event.key === 'Enter') {
-    event.preventDefault();
-    searchUsername();
-  }
+
+searchForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  searchUsername();
 });

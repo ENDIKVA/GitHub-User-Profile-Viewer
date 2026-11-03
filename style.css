@@ -421,6 +421,28 @@ main {
   font-size: var(--font-size-base);
 }
 
+.profile-repos {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.profile-repos-number {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-profile-name);
+}
+
+.profile-repos-count {
+  color: var(--color-text-secondary);
+}
+
+.repositories .profile-repos {
+  height: 100%;
+  align-items: center;
+}
+
 /* Statistics and side content */
 .main-box {
   display: flex;

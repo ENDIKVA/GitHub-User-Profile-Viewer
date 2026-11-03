@@ -1,113 +1,71 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0d1117">
-  <meta name="description" content="Просмотр профиля пользователя GitHub">
-  <title>GitHub User Profile Viewer</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="header">
-    <div class="header-div">
-      <div class="interview">
-        <img
-          class="header-logo"
-          src="images/github_logo_icon_229278.webp"
-          alt=""
-          width="48"
-          height="48"
-        >
-        <h1 class="header-h2">GitHub User Profile Viewer</h1>
+    <header class="header">
+        <div class="header-div"><div class="interview"><img class="header-logo" src="images/github_logo_icon_229278.webp"></img><h2 class="header-h2">GitHub User Profile Viewer</h2></div>
+        <div class="menu">
+            <button class="menu-button" aria-label="Открыть меню" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="menu-box">
+             
+            </nav>
+        </div>
+    </div>   
+    </header>
+    <main>
+        <div class="main">
+        <form class="search-input" id="search-form">
+         <div class="search-box">
+ <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11" cy="11" r="8"></circle>
+    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+  <input type="text" id="usernameinput" placeholder="Поиск..."  />
+</div><div class="main-buttondiv"><button type="submit" class="main-button" id="main-button">Search</button></div>
+</form>
+<div class="visually-hidden" id="search-status" role="status" aria-live="polite"></div>
+<div class="main-content">
+
+  <div class="maininfo">
+    <div class="main-profile" id="main-profile"></div>
+            
+    <div class="main-box">
+      <div class="box stars"></div>
+      <div class="box repositories" id="countrepos"></div>
+    </div>
+  </div>
+    <div class="main-side">
+      <div class="main-leftbox">
+        <div class="profilesumm"></div>
       </div>
-      <div class="menu">
-        <button
-          class="menu-button"
-          type="button"
-          aria-label="Открыть меню"
-          aria-expanded="false"
-          aria-controls="header-menu"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-        <nav class="menu-box" id="header-menu" aria-label="Навигация"></nav>
+      <div class="infotab">
+        <button class="info-button" id="overview-button">Overview</button>
+        <button class="info-button" id="repositories-button">Repositories</button>
+        <button class="info-button" id="stars-button">Stars</button>
+        <button class="info-button" id="follows-button">Follows</button>
+      </div>
+      <div class="infoofbutton">
+       
       </div>
     </div>
-  </header>
 
-  <main>
-    <div class="main">
-      <form class="search-input" id="search-form" role="search">
-        <div class="search-box">
-          <label class="visually-hidden" for="usernameinput">
-            Имя пользователя GitHub
-          </label>
-          <svg
-            class="search-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input
-            type="search"
-            id="usernameinput"
-            name="username"
-            placeholder="Введите имя пользователя"
-            autocomplete="off"
-            spellcheck="false"
-            maxlength="39"
-            required
-            aria-describedby="search-status"
-          >
-        </div>
-        <div class="main-buttondiv">
-          <button class="main-button" id="main-button" type="submit">
-            Поиск
-          </button>
-        </div>
-        <p class="visually-hidden" id="search-status" aria-live="polite"></p>
-      </form>
+</div>
 
-      <div class="main-content">
-        <div class="maininfo">
-          <section class="main-profile" id="main-profile" aria-label="Профиль пользователя"></section>
-
-          <div class="main-box">
-            <div class="box stars"></div>
-            <div class="box repositories"></div>
-          </div>
-        </div>
-
-        <div class="main-side">
-          <div class="main-leftbox">
-            <div class="profilesumm"></div>
-          </div>
-
-          <nav class="infotab" aria-label="Разделы профиля">
-            <button class="info-button" id="overview-button" type="button">Обзор</button>
-            <button class="info-button" id="repositories-button" type="button">Репозитории</button>
-            <button class="info-button" id="stars-button" type="button">Избранное</button>
-            <button class="info-button" id="follows-button" type="button">Подписки</button>
-          </nav>
-
-          <section class="infoofbutton" aria-label="Информация раздела"></section>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <script type="module" src="main.js"></script>
-  <script src="search-button.js"></script>
-  <script src="menu-box-open.js"></script>
+</div>
+        
+        
+    </main>
+    <script type="module" src="main.js"></script>
+    <script src="menu-box-open.js"></script>
+    <script src="search-button.js"></script>
 </body>
 </html>

@@ -88,10 +88,11 @@ const reposHTML = repositoryCount > 0
   : `<p class="profile-repos-count">This user does not have any repositories</p>`;
 const bioHTML = `<p class="profile-bio">${escapeHTML(userData.bio?.trim() || 'Biography is not provided')}</p>`;
 const totalStars = reposData.reduce((sum, repo) => sum + repo.stargazers_count, 0);
-const stars = totalStars > 0 
-?``
-:``
-
+const stars = `<div class="profile-stars">
+  <strong class="profile-repos-number">${formatCompactNumber(totalStars)}</strong>
+  <p class="profile-repos-count">${totalStars > 0 ? 'Stars' : 'No stars'}</p>
+</div>`;
+if (boxstars) boxstars.innerHTML = stars;
 const cardHTML = `
   <div class="profile-card">
     <div class="profile-avatardiv">
@@ -114,11 +115,11 @@ const cardHTML = `
   </div>
 `;
 if (countrepos) countrepos.innerHTML = reposHTML;
-    profileContainer.innerHTML = cardHTML;
+    if (profileContainer) profileContainer.innerHTML = cardHTML;
     if (searchStatus) searchStatus.textContent = `Профиль ${userData.login} загружен`;
   } catch (error) {
     console.error('Ошибка при получении данных:', error.message);
-    profileContainer.innerHTML = '';
+    if (profileContainer) profileContainer.innerHTML = '';
     if (searchStatus) searchStatus.textContent = error.message;
   } finally {
     if (searchButton) searchButton.disabled = false;

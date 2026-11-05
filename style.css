@@ -442,7 +442,16 @@ main {
   height: 100%;
   align-items: center;
 }
-
+.profile-stars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.stars .profile-stars {
+  height: 100%;
+}
 /* Statistics and side content */
 .main-box {
   display: flex;

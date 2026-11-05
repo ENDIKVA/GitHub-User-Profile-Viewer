@@ -4,6 +4,7 @@ const profileContainer = document.getElementById('main-profile');
 const usernameInput = document.getElementById('usernameinput');
 const searchStatus = document.getElementById('search-status');
 const countrepos = document.getElementById('countrepos');
+const boxstars = document.getElementById('countstars')
 function escapeHTML(value) {
   const element = document.createElement('div');
   element.textContent = value ?? '';
@@ -86,6 +87,11 @@ const reposHTML = repositoryCount > 0
      </div>`
   : `<p class="profile-repos-count">This user does not have any repositories</p>`;
 const bioHTML = `<p class="profile-bio">${escapeHTML(userData.bio?.trim() || 'Biography is not provided')}</p>`;
+const totalStars = reposData.reduce((sum, repo) => sum + repo.stargazers_count, 0);
+const stars = totalStars > 0 
+?``
+:``
+
 const cardHTML = `
   <div class="profile-card">
     <div class="profile-avatardiv">

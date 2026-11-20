@@ -92,6 +92,40 @@ const stars = `<div class="profile-stars">
   <strong class="profile-repos-number">${formatCompactNumber(totalStars)}</strong>
   <p class="profile-repos-count">${totalStars > 0 ? 'Stars' : 'No stars'}</p>
 </div>`;
+const profilesumm = document.getElementById('profilesumm');
+
+if (profilesumm) {
+  const languageCounts = {};
+  reposData.forEach(repo => {
+    if (repo.language) {
+      languageCounts[repo.language] = (languageCounts[repo.language] || 0) + 1;
+    }
+  });
+  const sortedLanguages = Object.entries(languageCounts)
+    .sort((a, b) => b[1] - a[1]) 
+    .slice(0, 4); 
+  if (sortedLanguages.length > 0) {
+    const languagesHTML = sortedLanguages.map(([lang, count]) => {
+      const totalWithLang = Object.values(languageCounts).reduce((a, b) => a + b, 0);
+      const percent = Math.round((count / totalWithLang) * 100);
+      return `
+        <div class="lang-item">
+          <span class="lang-name">${escapeHTML(lang)}</span>
+          <span class="lang-percent">${percent}%</span>
+        </div>
+      `;
+    }).join('');
+
+    profilesumm.innerHTML = `
+      <h3 class="summ-title">Most Used Languages</h3>
+      <div class="lang-list">
+        ${languagesHTML}
+      </div>
+    `;
+  } else {
+    profilesumm.innerHTML = `<p class="summ-empty">No language data</p>`;
+  }
+}
 if (boxstars) boxstars.innerHTML = stars;
 const cardHTML = `
   <div class="profile-card">

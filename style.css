@@ -291,7 +291,7 @@ main {
 
 .main-content {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: var(--space-lg);
 }
 
@@ -503,7 +503,7 @@ main {
   flex: 1;
   min-width: 0;
   margin-bottom: var(--space-sm);
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  border-radius:  var(--radius-md) var(--radius-md) 0 0;
   background: none;
   color: var(--color-text-secondary);
   transition: color var(--transition-duration) ease,
@@ -518,12 +518,22 @@ main {
 .info-button:active {
   background-color: rgb(31 36 44 / 80%);
 }
+.infoofbutton {
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--space-lg) var(--space-lg);
+  border: var(--border-width) solid var(--color-border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background-color: var(--color-surface-dark);
+}
 .profilesumm {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: var(--space-lg); /* Добавим отступы внутри плашки */
-  height: auto; /* Разрешим высоте расти, если языков много */
+  padding: var(--space-lg); 
+  height: auto; 
   min-height: 10vh;
 }
 .summ-title {
@@ -548,7 +558,7 @@ main {
   color: var(--color-text-secondary);
 }
 .lang-percent {
-  color: var(--color-accent); 
+  color: var(--color-accent);
   font-weight: bold;
 }
 .summ-empty {
@@ -587,4 +597,138 @@ main {
     width: 42px;
     height: 42px;
   }
+}
+.infoofbutton h3 {
+  margin-top: 1rem;
+  margin-bottom: var(--space-md);
+  color: var(--color-text-primary);
+}
+.repo-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-height: 400px; 
+  overflow-y: auto; 
+  padding-right: 10px;
+}
+
+.repo-card {
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-background);
+}
+
+.repo-card h4 {
+  margin: 0 0 var(--space-xs) 0;
+  font-size: 1.1rem;
+}
+
+.repo-card a {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+.repo-card a:hover {
+  text-decoration: underline;
+}
+
+.repo-card p {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: var(--space-sm);
+}
+
+.repo-meta {
+  display: flex;
+  gap: var(--space-md);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+.lang-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-focus); 
+}
+
+.follow-stats {
+  display: flex;
+  gap: var(--space-xl);
+  margin-top: var(--space-lg);
+}
+
+.follow-box {
+  flex: 1;
+  text-align: center;
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.follow-box h2 {
+  color: var(--color-text-primary);
+  font-size: 2rem;
+}
+
+.info-button.active {
+  color: var(--color-text-primary);
+  border-bottom: 2px solid var(--color-accent);
+}
+
+
+
+
+.follows-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.follows-section h3 {
+  color: var(--color-text-primary);
+  font-size: 1.1rem;
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-xs);
+}
+.user-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: var(--space-md);
+}
+.user-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  text-decoration: none;
+  transition: border-color var(--transition-duration) ease, transform var(--transition-duration) ease;
+}
+.user-card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-3px); 
+}
+.user-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-round);
+  margin-bottom: var(--space-xs);
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+}
+
+.user-login {
+  color: var(--color-text-primary);
+  font-size: 0.8rem;
+  text-align: center;
+  word-break: break-all;
+  line-height: 1.2;
 }

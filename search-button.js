@@ -104,9 +104,8 @@ function renderTab(tabName) {
         ]);
 
         const followers = await followersRes.json();
-        const following = await followingRes.json();
 
-        // Вспомогательная функция для отрисовки сетки пользователей
+        const following = await followingRes.json();
         const renderUserGrid = (users, emptyMessage) => {
           if (!users || users.length === 0) {
             return `<p style="color: #888; font-style: italic;">${emptyMessage}</p>`;
@@ -297,6 +296,7 @@ async function getGithubData(username) {
     if (countrepos) countrepos.innerHTML = reposHTML;
     if (profileContainer) profileContainer.innerHTML = cardHTML;
     if (searchStatus) searchStatus.textContent = `Профиль ${userData.login} загружен`;
+    if (usernameInput) usernameInput.value = '';
 
   } catch (error) {
     console.error('Ошибка при получении данных:', error.message);

@@ -620,8 +620,14 @@ main {
   flex-direction: column;
   gap: var(--space-md);
   max-height: 400px; 
-  overflow-y: auto; 
-  padding-right: 10px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.repo-list::-webkit-scrollbar,
+.follows-container::-webkit-scrollbar {
+  display: none;
 }
 
 .repo-card {
@@ -698,7 +704,8 @@ main {
   gap: var(--space-xl);
   max-height: 400px;
   overflow-y: auto;
-  padding-right: 10px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .follows-section h3 {

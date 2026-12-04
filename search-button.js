@@ -103,6 +103,10 @@ function renderTab(tabName) {
           fetch(`https://api.github.com/users/${currentUserData.login}/following?per_page=12`)
         ]);
 
+        if (!followersRes.ok || !followingRes.ok) {
+          throw new Error('Не удалось загрузить подписки');
+        }
+
         const followers = await followersRes.json();
 
         const following = await followingRes.json();
@@ -169,10 +173,21 @@ async function getGithubData(username) {
       );
     }
 
+    if (!reposResponse.ok) {
+      throw new Error(
+        reposResponse.status === 403
+          ? 'Превышен лимит запросов GitHub API'
+          : 'Не удалось загрузить репозитории пользователя'
+      );
+    }
+
     const [userData, reposData] = await Promise.all([
       userResponse.json(),
       reposResponse.json()
     ]);
+    if (!Array.isArray(reposData)) {
+      throw new Error('GitHub вернул некорректные данные репозиториев');
+    }
     currentUserData = userData;
     currentReposData = reposData;
     const overviewBtn = document.getElementById('overview-button');
@@ -296,6 +311,7 @@ async function getGithubData(username) {
     if (countrepos) countrepos.innerHTML = reposHTML;
     if (profileContainer) profileContainer.innerHTML = cardHTML;
     if (searchStatus) searchStatus.textContent = `Профиль ${userData.login} загружен`;
+    saveToHistory(userData.login);
     if (usernameInput) usernameInput.value = '';
 
   } catch (error) {
@@ -328,3 +344,66 @@ if (searchForm && usernameInput && profileContainer) {
     searchUsername();
   });
 }
+const recentList = document.getElementById('recent-list');
+const randomBtn = document.getElementById('random-user-btn');
+const searchMenuBox = document.querySelector('.menu-box');
+
+function getStoredHistory() {
+  try {
+    const history = JSON.parse(localStorage.getItem('githubHistory')) || [];
+    return Array.isArray(history)
+      ? history.filter(name => typeof name === 'string')
+      : [];
+  } catch (error) {
+    localStorage.removeItem('githubHistory');
+    return [];
+  }
+}
+
+function saveToHistory(username) {
+  let history = getStoredHistory();
+  history = history.filter(name => name.toLowerCase() !== username.toLowerCase());
+  history.unshift(username);
+  history = history.slice(0, 5);
+  try {
+    localStorage.setItem('githubHistory', JSON.stringify(history));
+  } catch (error) {
+    console.error('Не удалось сохранить историю поиска:', error.message);
+  }
+  renderHistory();
+}
+function renderHistory() {
+  if (!recentList) return;
+  const history = getStoredHistory();
+   if (history.length === 0) {
+    recentList.innerHTML = '<li style="color: #888; font-size: 0.8rem;">No recent searches</li>';
+    return;
+  }
+recentList.innerHTML = history.map(name => `
+    <li class="recent-item" data-username="${name}">${escapeHTML(name)}</li>
+  `).join('');
+  document.querySelectorAll('.recent-item').forEach(item => {
+    item.addEventListener('click', (e) => {
+      const username = e.target.getAttribute('data-username');
+      if (username) {
+        usernameInput.value = username;
+        searchUsername();
+        if (searchMenuBox) searchMenuBox.classList.remove('is-active');
+        const menuButton = document.querySelector('.menu-button');
+        if (menuButton) menuButton.classList.remove('is-active');
+      }
+    });
+  });
+}
+if (randomBtn) {
+  randomBtn.addEventListener('click', () => {
+    const famousDevs = ['torvalds', 'gaearon', 'sindresorhus', 'yyx990803', 'tj', 'addyosmani'];
+    const randomUser = famousDevs[Math.floor(Math.random() * famousDevs.length)];
+    usernameInput.value = randomUser;
+    searchUsername();
+    if (searchMenuBox) searchMenuBox.classList.remove('is-active');
+    const menuButton = document.querySelector('.menu-button');
+    if (menuButton) menuButton.classList.remove('is-active');
+  });
+}
+renderHistory();

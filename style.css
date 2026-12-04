@@ -183,7 +183,68 @@ input {
 .menu-box.is-active {
   display: flex;
 }
+.menu-box {
+  flex-direction: column;
+  padding: var(--space-md);
+  gap: var(--space-md);
+}
 
+.menu-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-title {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  margin-bottom: var(--space-xs);
+  letter-spacing: 1px;
+}
+
+.recent-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.recent-item {
+  color: var(--color-text-primary);
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recent-item:hover {
+  background-color: var(--color-border);
+}
+
+.recent-item::before {
+  content: '🕒';
+  font-size: 0.8rem;
+}
+
+.random-btn {
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  transition: background-color 0.2s;
+}
+
+.random-btn:hover {
+  background-color: var(--color-border);
+}
 /* Main layout and search */
 main {
   display: block;

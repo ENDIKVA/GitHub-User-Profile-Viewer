@@ -41,7 +41,36 @@
 </div><div class="main-buttondiv"><button type="submit" class="main-button" id="main-button">Search</button></div>
 </form>
 <div class="visually-hidden" id="search-status" role="status" aria-live="polite"></div>
-<div class="main-content">
+<div class="main-content is-empty">
+  <section class="empty-state" aria-labelledby="empty-state-title">
+    <div class="empty-preview" aria-hidden="true">
+      <div class="preview-profile">
+        <div class="preview-avatar"></div>
+        <div class="preview-lines">
+          <span></span>
+          <span></span>
+        </div>
+        <div class="preview-stats">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+      <div class="preview-repositories">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+    <div class="empty-copy">
+      <div class="empty-mark" aria-hidden="true">
+        <img src="images/github_logo_icon_229278.webp" alt="">
+      </div>
+      <p class="empty-eyebrow">GITHUB PROFILE EXPLORER</p>
+      <h1 id="empty-state-title">Открой профиль разработчика</h1>
+      <p class="empty-message" id="empty-state-message">Введи GitHub username в поле поиска, чтобы увидеть профиль, репозитории и статистику.</p>
+    </div>
+  </section>
 
   <div class="maininfo">
     <div class="main-profile" id="main-profile"></div>

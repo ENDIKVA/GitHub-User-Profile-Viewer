@@ -1,6 +1,8 @@
 const searchButton = document.getElementById('main-button');
 const searchForm = document.getElementById('search-form');
 const profileContainer = document.getElementById('main-profile');
+const mainContent = document.querySelector('.main-content');
+const emptyStateMessage = document.getElementById('empty-state-message');
 const usernameInput = document.getElementById('usernameinput');
 const searchStatus = document.getElementById('search-status');
 const countrepos = document.getElementById('countrepos');
@@ -158,6 +160,10 @@ tabButtons.forEach(button => {
 async function getGithubData(username) {
   if (searchButton) searchButton.disabled = true;
   if (searchStatus) searchStatus.textContent = 'Загрузка профиля...';
+  if (mainContent?.classList.contains('is-empty')) {
+    mainContent.classList.add('is-loading');
+    if (emptyStateMessage) emptyStateMessage.textContent = 'Ищем профиль...';
+  }
 
   try {
     const [userResponse, reposResponse] = await Promise.all([
@@ -308,6 +314,7 @@ async function getGithubData(username) {
       </div>
     `;
 
+    if (mainContent) mainContent.classList.remove('is-empty', 'is-loading');
     if (countrepos) countrepos.innerHTML = reposHTML;
     if (profileContainer) profileContainer.innerHTML = cardHTML;
     if (searchStatus) searchStatus.textContent = `Профиль ${userData.login} загружен`;
@@ -319,6 +326,10 @@ async function getGithubData(username) {
     if (profileContainer) profileContainer.innerHTML = '';
     if (infoBox) infoBox.innerHTML = ''; 
     if (searchStatus) searchStatus.textContent = error.message;
+    if (mainContent?.classList.contains('is-empty')) {
+      mainContent.classList.remove('is-loading');
+      if (emptyStateMessage) emptyStateMessage.textContent = error.message;
+    }
   } finally {
     if (searchButton) searchButton.disabled = false;
   }

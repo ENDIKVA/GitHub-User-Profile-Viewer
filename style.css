@@ -575,7 +575,8 @@ main {
 /* Profile card */
 .main-profile {
   width: var(--profile-width);
-  height: var(--profile-height);
+  min-height: var(--profile-height);
+  height: auto;
   margin-top: var(--space-lg);
   padding: var(--space-lg);
   border: var(--border-width) solid var(--color-border);
@@ -585,8 +586,10 @@ main {
 .profile-card {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  min-height: 0;
+  min-height: calc(
+    var(--profile-height) - var(--space-lg) - var(--space-lg) -
+      var(--border-width) - var(--border-width)
+  );
 }
 
 .profile-avatardiv {

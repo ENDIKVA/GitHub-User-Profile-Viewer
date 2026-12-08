@@ -851,25 +851,200 @@ main {
 
 @media (max-width: 900px) {
   .header {
-    height: 72px;
+    height: 64px;
   }
 
   .menu {
-    margin-right: 1rem;
+    margin-right: 12px;
   }
 
   .interview {
-    gap: 0.75rem;
-    margin-left: 1rem;
+    gap: 10px;
+    margin-left: 12px;
+    min-width: 0;
   }
 
   .header-h2 {
-    font-size: clamp(1.25rem, 5vw, 2rem);
+    overflow: hidden;
+    font-size: clamp(1rem, 4.5vw, 1.5rem);
+    text-overflow: ellipsis;
   }
 
   .header-logo {
-    width: 42px;
+    width: 36px;
+    height: 36px;
+  }
+
+  main {
+    width: calc(100% - 24px);
+    margin: 12px auto 0;
+  }
+
+  .search-input {
+    gap: 8px;
+  }
+
+  .main-button {
+    width: 72px;
+  }
+
+  .main-content {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .maininfo,
+  .main-profile {
+    width: 100%;
+  }
+
+  .main-profile {
+    min-height: 0;
+    margin-top: 12px;
+  }
+
+  .profile-card {
+    min-height: 0;
+  }
+
+  .main-box {
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .main-leftbox {
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .main-side {
+    width: 100%;
+  }
+
+  .infotab {
+    gap: 4px;
+    margin-top: 12px;
+  }
+
+  .info-button {
+    min-height: 38px;
+  }
+
+  .infoofbutton {
+    min-height: 220px;
+  }
+
+  .empty-state {
+    min-height: calc(100dvh - 180px);
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .header-h2 {
+    max-width: calc(100vw - 112px);
+    font-size: clamp(0.95rem, 4.4vw, 1.15rem);
+  }
+
+  .menu-button {
+    width: 28px;
+    height: 21px;
+  }
+
+  .menu-button.is-active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+  }
+
+  .menu-button.is-active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+  }
+
+  .search-box input {
     height: 42px;
+  }
+
+  .main-button {
+    width: 68px;
+  }
+
+  .main-profile {
+    padding: 12px;
+  }
+
+  .profile-avatardiv {
+    margin-bottom: 6px;
+  }
+
+  .profile-avatar {
+    width: 96px;
+    height: 96px;
+  }
+
+  .profile-name {
+    padding: 6px 4px 2px;
+    font-size: 1.25rem;
+  }
+
+  .profile-bio {
+    margin: 10px 0;
+  }
+
+  .profile-details {
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .profile-follow-stats {
+    justify-content: space-between;
+  }
+
+  .box {
+    height: 96px;
+  }
+
+  .profilesumm {
+    min-height: 88px;
+    padding: 12px;
+  }
+
+  .info-button {
+    font-size: 0.78rem;
+  }
+
+  .infoofbutton {
+    padding: 0 10px 10px;
+  }
+
+  .empty-copy {
+    width: calc(100% - 24px);
+    padding: 20px 14px;
+  }
+
+  .empty-preview {
+    inset: 8%;
+  }
+
+  .repo-list,
+  .follows-container {
+    max-height: 380px;
+  }
+
+  .repo-card {
+    padding: 10px;
+  }
+
+  .repo-meta {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .user-grid {
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
   }
 }
 .infoofbutton h3 {

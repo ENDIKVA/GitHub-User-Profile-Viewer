@@ -185,7 +185,7 @@ input {
 }
 .menu-box {
   flex-direction: column;
-  padding: var(--space-md);
+  padding: 0 var(--space-md) var(--space-md);
   gap: var(--space-md);
 }
 
